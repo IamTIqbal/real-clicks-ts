@@ -1,4 +1,4 @@
 #!/usr/bin/env node
-import { version } from "./index.js";
+import { version } from "../index.js";
 
 console.log(`real-clicks ${version}`);

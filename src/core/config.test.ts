@@ -18,3 +18,19 @@ test("resolveConfig does not mutate defaults", () => {
   resolveConfig({ honeypot: { linkIds: ["hp"] } });
   expect(defaultConfig.honeypot.linkIds).toEqual([]);
 });
+test("valid networks pass", () => {
+  const networks = [{ cidr: "192.0.2.0/24", label: "Example", kind: "scanner" as const }];
+  expect(resolveConfig({ networks }).networks).toEqual(networks);
+});
+test("bad network cidr throws a RangeError", () =>
+  expect(() => resolveConfig({ networks: [{ cidr: "192.0.2.0/33", label: "Bad Range", kind: "scanner" }] })).toThrow(
+    RangeError,
+  ));
+test("bad network cidr message names the entry", () =>
+  expect(() => resolveConfig({ networks: [{ cidr: "nope", label: "Bad Range", kind: "scanner" }] })).toThrow(
+    /Bad Range/,
+  ));
+test("bad network kind throws", () =>
+  expect(() =>
+    resolveConfig({ networks: [{ cidr: "192.0.2.0/24", label: "Odd", kind: "proxy" as "scanner" }] }),
+  ).toThrow(/kind/));

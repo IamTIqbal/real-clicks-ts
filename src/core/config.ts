@@ -1,3 +1,4 @@
+import { parseCidr } from "./cidr.js";
 import type { Config, Options, SignalId } from "./types.js";
 
 export const defaultConfig: Readonly<Config> = Object.freeze({
@@ -44,5 +45,16 @@ export function resolveConfig(options: Options = {}): Config {
   if (!(human >= 0 && bot <= 100 && bot > human)) {
     throw new RangeError(`bot threshold (${bot}) must be above human threshold (${human}), both within 0 to 100`);
   }
+  config.networks.forEach((n, i) => {
+    const name = `networks[${i}] (${n?.label ?? "no label"})`;
+    if (n?.kind !== "scanner" && n?.kind !== "datacenter") {
+      throw new RangeError(`${name}: kind must be "scanner" or "datacenter", got ${String(n?.kind)}`);
+    }
+    try {
+      parseCidr(String(n.cidr));
+    } catch (e) {
+      throw new RangeError(`${name}: ${(e as Error).message}`);
+    }
+  });
   return config;
 }

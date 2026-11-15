@@ -1,0 +1,48 @@
+# Sources
+
+This file lists every piece of outside data in real-clicks. Each section
+gives the source, its licence and what we took from it. The id in each
+heading is the `source` value used in the code.
+
+## crawler-user-agents
+
+- Name: crawler-user-agents, by Martin Monperrus and contributors
+- URL: https://github.com/monperrus/crawler-user-agents
+- File: `crawler-user-agents.json`
+- Commit: `af899c7ce3204f59cf64a2a240a4b982ebbc2711` (2026-11-28)
+- Retrieved: 2026-12-01
+- Licence: MIT
+- Copyright: Copyright (c) 2017 Martin Monperrus
+- Used in: `src/core/data/user-agents.ts`
+
+What we took: these user agent patterns, used as case-insensitive
+regular expressions.
+
+- Headless and automated browsers: `HeadlessChrome`, `PhantomJS`,
+  `Puppeteer`, `Playwright`, `Selenium`.
+- HTTP clients and libraries: `^curl`, `[wW]get`, `python-requests`,
+  `Python-urllib`, `aiohttp`, `httpx`, `Go-http-client`, `libwww-perl`,
+  `okhttp`, `^Apache-HttpClient`, `axios`, `node-fetch`, `Scrapy`.
+
+The MIT licence asks that the copyright notice and permission notice be
+kept with copies of the work. The full licence text is at
+https://github.com/monperrus/crawler-user-agents/blob/af899c7ce3204f59cf64a2a240a4b982ebbc2711/LICENSE
+
+## google-special-case-crawlers
+
+- Name: Google special-case crawlers
+- URL: https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers
+- Page last updated: 2026-11-23
+- Retrieved: 2026-12-01
+- Licence: Creative Commons Attribution 4.0 (CC BY 4.0)
+- Attribution: Content from Google for Developers, licensed under CC BY 4.0.
+- Used in: `src/core/data/user-agents.ts`
+
+What we took: the user agent token `Google-Safety`. The page says this
+user agent handles abuse-specific crawling, such as malware discovery.
+
+## Email security vendors
+
+No email security vendor publishes the IP ranges or user agents of its
+link scanners. So real-clicks includes none. See "What the research
+found" in docs/PLAN.md.

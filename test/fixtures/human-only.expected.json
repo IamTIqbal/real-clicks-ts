@@ -1,0 +1,13 @@
+{
+  "clicks": [
+    "human",
+    "human",
+    "human",
+    "human"
+  ],
+  "recipients": {
+    "r1/m1": "human",
+    "r1/m2": "human",
+    "r2/m1": "human"
+  }
+}

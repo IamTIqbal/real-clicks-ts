@@ -63,7 +63,7 @@ describe("analyze", () => {
     expect(stderr).toBe("");
     expect(code).toBe(0);
     expect(stdout).toContain("2 clicks: 1 human, 1 bot, 0 unsure");
-    expect(stdout).toContain("1 recipients with a human click out of 1");
+    expect(stdout).toContain("1 of 1 recipients had a human click.");
     expect(stdout).toMatch(/recipient\s+message\s+verdict\s+human\s+bot\s+unsure/);
     const row = stdout.split("\n").find((l) => l.startsWith("r1"));
     expect(row?.trim().split(/\s+/)).toEqual(["r1", "m1", "human", "1", "1", "0"]);

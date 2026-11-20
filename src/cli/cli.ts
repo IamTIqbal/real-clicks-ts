@@ -200,7 +200,7 @@ function summary(result: AnalysisResult): string {
   );
   return (
     `${result.clicks.length} clicks: ${totals.human} human, ${totals.bot} bot, ${totals.unsure} unsure\n` +
-    `${withHuman} recipients with a human click out of ${result.recipients.length}\n\n` +
+    `${withHuman} of ${result.recipients.length} recipients had a human click.\n\n` +
     `${table}\n`
   );
 }

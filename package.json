@@ -16,7 +16,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.core.json && tsc",
+    "build": "tsc -p tsconfig.core.json && tsc -p tsconfig.examples.json && tsc",
     "test": "vitest run",
     "dev": "tsc --watch"
   },

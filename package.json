@@ -3,14 +3,36 @@
   "version": "0.0.0",
   "description": "Tell real human clicks apart from email security scanner clicks in your link tracking.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IamTIqbal/real-clicks-ts.git"
+  },
+  "keywords": [
+    "email",
+    "click-tracking",
+    "link-tracking",
+    "bot-detection",
+    "safe-links",
+    "security-scanner"
+  ],
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
   "bin": {
     "real-clicks": "dist/cli/cli.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "!dist/**/*.test.*",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "engines": {
     "node": ">=22"

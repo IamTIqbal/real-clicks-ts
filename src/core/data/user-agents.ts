@@ -2,6 +2,9 @@
  * User agent patterns that point to a non-human client.
  * Each `source` is an id from docs/SOURCES.md. Do not add a pattern
  * without a source.
+ *
+ * Patterns marked crawler-user-agents: Copyright (c) 2017 Martin Monperrus,
+ * MIT License. Full text in THIRD_PARTY_NOTICES.md.
  */
 export interface UserAgentPattern {
   pattern: RegExp;

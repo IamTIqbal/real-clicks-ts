@@ -46,3 +46,19 @@ user agent handles abuse-specific crawling, such as malware discovery.
 No email security vendor publishes the IP ranges or user agents of its
 link scanners. So real-clicks includes none. See "What the research
 found" in docs/PLAN.md.
+
+## Documents behind the rules
+
+These documents back some rules. No data was copied from them.
+
+- Microsoft Defender for Office 365, "Safe Links":
+  https://learn.microsoft.com/en-us/defender-office-365/safe-links-about
+  It says URLs are scanned before the message is delivered, and that
+  delivery can wait for the scan. This is why a click recorded before
+  `deliveredAt`, or within seconds of it, counts against the click.
+- Barracuda, link protection notes:
+  https://documentation.campus.barracuda.com/wiki/spaces/SEN/pages/7798841
+  It says links are clicked to check them.
+
+The burst, HEAD request and header rules are our own heuristics. No
+vendor documents them.

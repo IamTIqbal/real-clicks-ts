@@ -16,3 +16,8 @@ describe("formatTable", () => {
     expect(formatTable(["a", "bb"], [])).toBe("a  bb\n-  --");
   });
 });
+
+test("formatTable handles very many rows without overflowing the stack", () => {
+  const rows = Array.from({ length: 200_000 }, (_, i) => [`r${i}`, "m1"]);
+  expect(() => formatTable(["recipient", "message"], rows)).not.toThrow();
+});

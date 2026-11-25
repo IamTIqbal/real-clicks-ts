@@ -63,3 +63,13 @@ describe("normalize", () => {
     expect(e.message).toContain("url");
   });
 });
+
+describe("toMs strictness", () => {
+  test("a short number string is not a date", () => expect(toMs("1")).toBe(1));
+  test("loose text is rejected", () => expect(toMs("March 2, 2026")).toBeUndefined());
+  test("ISO without offset is read as UTC", () => expect(toMs("2026-01-01T00:00:00")).toBe(1767225600000));
+  test("space instead of T is accepted as UTC", () => expect(toMs("2026-01-01 00:00:00")).toBe(1767225600000));
+  test("an epoch ms string is accepted", () => expect(toMs("1767225600000")).toBe(1767225600000));
+  test("an offset is respected", () => expect(toMs("2026-01-01T01:00:00+01:00")).toBe(1767225600000));
+  test("a date alone is midnight UTC", () => expect(toMs("2026-01-01")).toBe(1767225600000));
+});

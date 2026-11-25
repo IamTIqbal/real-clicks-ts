@@ -95,3 +95,11 @@ test("scoreClick ignores related clicks from other recipients", () => {
 
 test("scoreClick validates its input", () =>
   expect(() => scoreClick({ ...human("a", 1), url: "" })).toThrow(InvalidClickError));
+
+test("a click before sentAt with no user agent is unsure, not human", () => {
+  const r = scoreClick({
+    recipientId: "r1", messageId: "m1", linkId: "a", url: "https://example.com/a",
+    clickedAt: "2026-01-01T08:59:00Z", sentAt: "2026-01-01T09:00:00Z",
+  });
+  expect(r.verdict).toBe("unsure");
+});

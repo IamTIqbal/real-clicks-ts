@@ -11,11 +11,24 @@ export class InvalidClickError extends Error {
   }
 }
 
-/** Convert a timestamp to ms since the epoch, or undefined if it is not valid. */
+// YYYY-MM-DD, optionally followed by T or space, a time, and Z or an offset.
+const ISO = /^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2}(?::\d{2}(?:\.\d{1,9})?)?)(Z|[+-]\d{2}:?\d{2})?)?$/i;
+
+/**
+ * Convert a timestamp to ms since the epoch, or undefined if it is not valid.
+ * Accepts ms as a number or a string of digits, or ISO 8601. ISO without an offset is read as UTC.
+ */
 export function toMs(t: Timestamp): number | undefined {
   if (typeof t === "number") return Number.isFinite(t) ? t : undefined;
-  if (typeof t !== "string" || t.trim() === "") return undefined;
-  const ms = Date.parse(t);
+  if (typeof t !== "string") return undefined;
+  const s = t.trim();
+  if (/^\d+$/.test(s)) return Number(s);
+  const m = ISO.exec(s);
+  if (!m) return undefined;
+  // No offset means UTC, so results do not depend on the machine's time zone.
+  const [, date, time = "00:00", rawOffset = "Z"] = m;
+  const offset = rawOffset.toUpperCase() === "Z" ? "Z" : `${rawOffset.slice(0, 3)}:${rawOffset.slice(-2)}`;
+  const ms = Date.parse(`${date}T${time}${offset}`);
   return Number.isNaN(ms) ? undefined : ms;
 }
 

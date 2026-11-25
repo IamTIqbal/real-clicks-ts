@@ -51,7 +51,7 @@ Each click looks like this. Only the first five fields are required.
 }
 ```
 
-Times can be ISO 8601 strings or milliseconds since 1970. `analyze` throws an `InvalidClickError` that lists every bad click. Use `validateClick` to check clicks one by one first.
+Times can be ISO 8601 strings or milliseconds since 1970, as a number or a string of digits. An ISO time without a time zone is read as UTC. `analyze` throws an `InvalidClickError` that lists every bad click. Use `validateClick` to check clicks one by one first.
 
 To score clicks one at a time as they arrive, use `scoreClick(click, related, options)`. Pass the same recipient's other clicks on the same message as `related`, so that bursts and honeypot hits can be found.
 
@@ -75,6 +75,7 @@ r2         m1       human    1      3    0
 The input is JSON Lines (one click per line) or CSV. CSV columns use the field names above. Put request headers in columns named `header.<name>`, for example `header.accept-language`. Other options:
 
 - `--format jsonl|csv` sets the format when the file extension does not.
+- `--honeypot hp,trap2` names the hidden honeypot link ids.
 - `--config options.json` loads options (see "Tune it").
 - The command exits with 1 if the input has bad lines, and lists them by line number. It exits with 2 for usage or config errors.
 
@@ -96,9 +97,9 @@ No evidence gives 0. One strong signal gives a high score on its own. Several we
 | Signal | What it checks | Weight |
 |---|---|---|
 | honeypot | A click on a hidden link that people cannot see, or another click by the same recipient on the same message within 60 seconds of it | 1.0 |
-| timing | Clicked before the email was delivered, or within 10 seconds (strength 1), 60 seconds (0.6) or 5 minutes (0.2) of delivery | 0.9 |
+| timing | Clicked before the email was delivered, or within 10 seconds (strength 1), 60 seconds (0.6) or 5 minutes (0.2) of delivery. Without a delivery time, the send time is used. | 0.9 |
 | userAgent | An empty user agent, a headless browser, an HTTP library such as curl, or Google's `Google-Safety` crawler | 0.9 |
-| burst | The same recipient clicked 3 or more different links within 10 seconds (1.0), or 2 links within 2 seconds (0.6) | 0.85 |
+| burst | The same recipient clicked 3 or more different links in the same message within 10 seconds (1.0), or 2 links within 2 seconds (0.6) | 0.85 |
 | method | A `HEAD` request (1.0), or a method other than `GET` (0.5) | 0.85 |
 | network | The IP is in a range you supplied: `scanner` ranges (1.0) or `datacenter` ranges (0.4) | 0.8 |
 | headers | No `Accept-Language` header (0.6) or no `Accept` header (0.4) | 0.6 |

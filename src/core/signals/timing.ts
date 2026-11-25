@@ -1,5 +1,12 @@
 import type { NormalizedClick, SignalContext, SignalHit } from "../types.js";
 
+/** True when the timing check can run: there is a start time and no clock skew. */
+export function canCheckTiming(click: NormalizedClick): boolean {
+  const { clickedAt, sentAt, deliveredAt } = click;
+  if (sentAt !== undefined && clickedAt < sentAt) return false;
+  return (deliveredAt ?? sentAt) !== undefined;
+}
+
 /** Flags clicks that came too soon after the email arrived. */
 export function timing(click: NormalizedClick, ctx: SignalContext): SignalHit[] {
   const { clickedAt, sentAt, deliveredAt } = click;

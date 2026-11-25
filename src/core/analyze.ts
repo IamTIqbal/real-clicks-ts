@@ -6,7 +6,7 @@ import { headers } from "./signals/headers.js";
 import { honeypot } from "./signals/honeypot.js";
 import { method } from "./signals/method.js";
 import { network } from "./signals/network.js";
-import { timing } from "./signals/timing.js";
+import { canCheckTiming, timing } from "./signals/timing.js";
 import { userAgent } from "./signals/user-agent.js";
 import { summarize } from "./summary.js";
 import type {
@@ -54,8 +54,7 @@ export function scoreClick(click: ClickEvent, related: ClickEvent[] = [], option
 function scoreOne(n: NormalizedClick, group: NormalizedClick[], config: Config): ClickResult {
   const ctx = { group, config };
   const hits = SIGNALS.flatMap((signal) => signal(n, ctx));
-  const hasEvidence =
-    n.sentAt !== undefined || n.deliveredAt !== undefined || n.userAgent !== undefined;
+  const hasEvidence = canCheckTiming(n) || n.userAgent !== undefined;
   const { score, verdict, reasons, hits: sorted } = combine(hits, config, hasEvidence);
   return { index: n.index, click: n.click, score, verdict, reasons, hits: sorted };
 }

@@ -44,8 +44,16 @@ user agent handles abuse-specific crawling, such as malware discovery.
 ## Email security vendors
 
 No email security vendor publishes the IP ranges or user agents of its
-link scanners. So real-clicks includes none. See "What the research
-found" in docs/PLAN.md.
+link scanners. We checked Microsoft, Proofpoint, Mimecast, Barracuda,
+Google, Cisco, Trend Micro and Sophos on 2026-12-01. They publish
+nothing, or only the IP ranges their mail servers send from. So
+real-clicks includes no vendor ranges or vendor user agents.
+
+General cloud IP range files (Azure Service Tags, Microsoft 365
+endpoints, Google goog.json and cloud.json, AWS ip-ranges.json) state no
+licence for the data, and they also cover ordinary customers. real-clicks
+does not include them. Users can add their own ranges through the
+`networks` option.
 
 ## Documents behind the rules
 

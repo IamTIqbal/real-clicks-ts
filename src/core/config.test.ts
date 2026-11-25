@@ -34,3 +34,15 @@ test("bad network kind throws", () =>
   expect(() =>
     resolveConfig({ networks: [{ cidr: "192.0.2.0/24", label: "Odd", kind: "proxy" as "scanner" }] }),
   ).toThrow(/kind/));
+
+test("honeypot.linkIds must be an array of strings", () =>
+  expect(() => resolveConfig({ honeypot: { linkIds: "trap" as unknown as string[] } })).toThrow(/linkIds/));
+test("burst.minLinks below 2 throws", () => expect(() => resolveConfig({ burst: { minLinks: 1 } })).toThrow(/minLinks/));
+test("negative or NaN cut-offs throw", () => {
+  expect(() => resolveConfig({ timing: { fastMs: -1 } })).toThrow(/fastMs/);
+  expect(() => resolveConfig({ burst: { windowMs: Number.NaN } })).toThrow(/windowMs/);
+});
+test("an explicit undefined keeps the default", () =>
+  expect(resolveConfig({ timing: { instantMs: undefined } }).timing.instantMs).toBe(10_000));
+test("a string weight gets a clear message", () =>
+  expect(() => resolveConfig({ weights: { timing: "0.5" as unknown as number } })).toThrow(/must be a number/));

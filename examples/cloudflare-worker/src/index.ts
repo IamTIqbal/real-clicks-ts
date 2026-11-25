@@ -24,10 +24,13 @@ export default {
     const target = Object.hasOwn(LINKS, linkId) ? LINKS[linkId] : undefined;
     if (!messageId || !recipientId || !target) return new Response("Not found", { status: 404 });
 
+    // Only the headers the scoring uses are kept. Never log cookies or
+    // authorization headers.
     const headers: Record<string, string> = {};
-    request.headers.forEach((value, name) => {
-      headers[name.toLowerCase()] = value;
-    });
+    for (const name of ["accept", "accept-language"]) {
+      const value = request.headers.get(name);
+      if (value !== null) headers[name] = value;
+    }
 
     const click: ClickEvent = {
       recipientId,

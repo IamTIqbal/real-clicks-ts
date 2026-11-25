@@ -27,6 +27,19 @@ function remember(key: string, click: ClickEvent, now: number): ClickEvent[] {
   return earlier;
 }
 
+// Once a minute, drop recipients with no click in the last 10 minutes,
+// so the map does not grow forever on a long-running server.
+setInterval(() => {
+  const now = Date.now();
+  for (const [key, clicks] of recent) {
+    if (clicks.every((c) => now - Number(c.clickedAt) >= KEEP_MS)) recent.delete(key);
+  }
+}, 60_000).unref();
+
+// Only the headers the scoring uses are kept. Never store cookies or
+// authorization headers in a click log.
+const KEPT_HEADERS = ["accept", "accept-language"];
+
 function safeDecode(part: string): string {
   try {
     return decodeURIComponent(part);
@@ -50,8 +63,9 @@ const server = createServer((req, res) => {
   }
 
   const headers: Record<string, string> = {};
-  for (const [name, value] of Object.entries(req.headers)) {
-    if (value !== undefined) headers[name.toLowerCase()] = Array.isArray(value) ? value.join(", ") : value;
+  for (const name of KEPT_HEADERS) {
+    const value = req.headers[name];
+    if (value !== undefined) headers[name] = Array.isArray(value) ? value.join(", ") : value;
   }
 
   const now = Date.now();

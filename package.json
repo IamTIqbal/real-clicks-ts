@@ -1,6 +1,6 @@
 {
   "name": "real-clicks",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Tell real human clicks apart from email security scanner clicks in your link tracking.",
   "license": "MIT",
   "repository": {

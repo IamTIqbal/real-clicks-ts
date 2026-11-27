@@ -1,4 +1,5 @@
 import type { NormalizedClick, SignalContext, SignalHit } from "../types.js";
+import { between, sortedByTime } from "./window.js";
 
 function seconds(ms: number): string {
   const s = Math.max(1, Math.ceil(ms / 1000));
@@ -18,12 +19,8 @@ export function burst(click: NormalizedClick, ctx: SignalContext): SignalHit[] {
   const reach = Math.max(windowMs, pairWindowMs);
 
   // Same recipient and message, near enough in time to matter, sorted by time.
-  const near = ctx.group.filter(
-    (c) =>
-      c !== click &&
-      c.recipientId === click.recipientId &&
-      c.messageId === click.messageId &&
-      Math.abs(c.clickedAt - t) <= reach,
+  const near = between(sortedByTime(ctx.group), t - reach, t + reach).filter(
+    (c) => c !== click && c.recipientId === click.recipientId && c.messageId === click.messageId,
   );
   near.push(click);
   near.sort((a, b) => a.clickedAt - b.clickedAt || a.index - b.index);

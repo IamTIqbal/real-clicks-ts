@@ -1,4 +1,5 @@
 import type { Config, NormalizedClick, SignalContext, SignalHit } from "../types.js";
+import { between, sortedByTime } from "./window.js";
 
 function isHoneypot(c: NormalizedClick, hp: Config["honeypot"]): boolean {
   return hp.linkIds.includes(c.linkId) || hp.urls.includes(c.url);
@@ -12,7 +13,8 @@ export function honeypot(click: NormalizedClick, ctx: SignalContext): SignalHit[
   }
 
   let nearest: number | undefined;
-  for (const other of ctx.group) {
+  const t = click.clickedAt;
+  for (const other of between(sortedByTime(ctx.group), t - hp.windowMs, t + hp.windowMs)) {
     if (other === click) continue;
     if (other.recipientId !== click.recipientId || other.messageId !== click.messageId) continue;
     if (!isHoneypot(other, hp)) continue;

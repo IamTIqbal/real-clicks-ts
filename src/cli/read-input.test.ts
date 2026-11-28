@@ -103,3 +103,15 @@ describe("readClicks csv", () => {
     expect(errors[0].line).toBe(2);
   });
 });
+
+describe("readClicks csv strictness", () => {
+  test("a row with more cells than the header is an error", () => {
+    const text =
+      "recipientId,messageId,linkId,url,clickedAt\n" +
+      "r1,m1,a,https://example.com/a,2026-01-01T00:00:00Z,surplus\n" +
+      "r1,m1,b,https://example.com/b,2026-01-01T00:00:00Z\n";
+    const r = readClicks(text, "csv");
+    expect(r.errors).toEqual([{ line: 2, message: expect.stringMatching(/6 cells.*5/) }]);
+    expect(r.clicks).toHaveLength(1);
+  });
+});

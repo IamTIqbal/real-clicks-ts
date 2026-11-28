@@ -82,6 +82,13 @@ function readCsv(text: string): ReadResult {
     const row = rows[r];
     // A blank line parses as one empty cell; skip it.
     if (row.length === 1 && row[0] === "") continue;
+    if (row.length > header.length) {
+      out.errors.push({
+        line: lines[r],
+        message: `row has ${row.length} cells, but the header has ${header.length}`,
+      });
+      continue;
+    }
     const click: Record<string, unknown> = {};
     const headers: Record<string, string> = {};
     let hasHeaders = false;

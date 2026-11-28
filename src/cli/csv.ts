@@ -52,6 +52,10 @@ export function parseCsvWithLines(text: string): CsvRows {
             continue;
           }
           i++;
+          const next = text[i];
+          if (i < n && next !== "," && next !== "\n" && !(next === "\r" && text[i + 1] === "\n")) {
+            throw new CsvError("unexpected text after a closing quote", line);
+          }
           break;
         }
         if (c === "\n") line++;

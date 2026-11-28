@@ -51,3 +51,12 @@ describe("parseCsv", () => {
     expect(() => parseCsv('a,b\n1,2\n"open,3\nmore')).toThrow(/line 3/);
   });
 });
+
+describe("parseCsv strictness", () => {
+  test("text after a closing quote is an error with its line", () => {
+    expect(() => parseCsv('a,b\n"x"y,z\n')).toThrow(/line 2/);
+  });
+  test("a closing quote followed by a comma, line end or file end is fine", () => {
+    expect(parseCsv('"x",y\r\n"z"')).toEqual([["x", "y"], ["z"]]);
+  });
+});

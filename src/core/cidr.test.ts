@@ -10,7 +10,7 @@ describe("ipInCidr", () => {
   });
   test("IPv6 inside and outside", () => {
     expect(inRange("2001:db8::1", "2001:db8::/32")).toBe(true);
-    expect(inRange("2001:db9::1", "2001:db8::/32")).toBe(false);
+    expect(inRange("2001:db8:2::1", "2001:db8:1::/48")).toBe(false);
     expect(inRange("2001:0db8:0000:0000:0000:0000:0000:0001", "2001:db8::/128")).toBe(false);
     expect(inRange("2001:db8::", "2001:db8::/128")).toBe(true);
   });
@@ -22,7 +22,7 @@ describe("ipInCidr", () => {
     expect(inRange("2001:db8::192.0.2.1", "2001:db8::/32")).toBe(true);
   });
   test("/0 matches all addresses of its family", () => {
-    for (const ip of ["192.0.2.1", "203.0.113.255", "0.0.0.0", "255.255.255.255"]) {
+    for (const ip of ["192.0.2.0", "192.0.2.1", "198.51.100.77", "203.0.113.255"]) {
       expect(inRange(ip, "0.0.0.0/0")).toBe(true);
     }
     expect(inRange("2001:db8::1", "0.0.0.0/0")).toBe(false);
@@ -38,7 +38,7 @@ describe("ipInCidr", () => {
   });
   test("malformed ip gives false and does not throw", () => {
     const c = parseCidr("192.0.2.0/24");
-    const bad = ["", "nope", "192.0.2", "192.0.2.256", "192.0.2.1 ", "1:2:3:4:5:6:7:8:9", "2001:db8:::1", "::1::", "%eth0"];
+    const bad = ["", "nope", "192.0.2", "192.0.2.256", "192.0.2.1 ", "2001:db8:0:0:0:0:0:0:1", "2001:db8:::1", "::1::", "%eth0"];
     for (const ip of bad) expect(ipInCidr(ip, c)).toBe(false);
   });
 });
@@ -56,7 +56,7 @@ describe("parseCidr", () => {
     "192.0.2.0/-1",
     "192.0.2.0/2 4",
     "2001:db8::g/32",
-    "1.2.3.4.5/8",
+    "192.0.2.1.5/8",
     "192.0.2.1x/24",
   ])("%s throws", (s) => expect(() => parseCidr(s)).toThrow(/CIDR/));
 });

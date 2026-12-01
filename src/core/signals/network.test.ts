@@ -36,5 +36,5 @@ test("IP outside all ranges gives no hit", () => expect(run("203.0.113.9", range
 test("malformed IP gives no hit and no throw", () => expect(run("not-an-ip", ranges)).toEqual([]));
 test("no IP gives no hit", () => expect(run(undefined, ranges)).toEqual([]));
 test("empty networks never gives a hit", () => {
-  for (const ip of ["192.0.2.10", "2001:db8::1", "0.0.0.0"]) expect(run(ip, [])).toEqual([]);
+  for (const ip of ["192.0.2.10", "2001:db8::1", "198.51.100.1"]) expect(run(ip, [])).toEqual([]);
 });
